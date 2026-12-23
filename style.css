@@ -584,4 +584,34 @@ footer {
     .btn {
         justify-content: center;
     }
+
+    /* --- Carrusel táctil en teléfono (sin flechas) --- */
+    .carousel-btn {
+        display: none;
+    }
+
+    .skills-carousel-viewport {
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .skills-carousel-viewport::-webkit-scrollbar {
+        display: none;
+    }
+
+    .skills-track {
+        gap: 1rem;
+        padding: 0 0.25rem;
+    }
+
+    .skill-card {
+        flex: 0 0 82vw;
+        max-width: 280px;
+        scroll-snap-align: center;
+    }
 }

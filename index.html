@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Juan Rivas | Software Developer & Computer Science Student</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@
         <section class="hero hero-profile">
             <!-- Contenedor del Banner -->
             <div class="hero-banner">
-                <img src="banner.jpeg" alt="Banner Juan Rivas" class="banner-img" onerror="this.style.display='none'">
+                <img src="banner.png" alt="Banner Juan Rivas" class="banner-img" onerror="this.style.display='none'">
             </div>
 
             <!-- Foto de Perfil solapada sobre el banner -->
@@ -249,6 +249,7 @@
         // --- Carrusel Infinito Dinámico de Tech Stack ---
         (function () {
             const wrapper = document.querySelector('.skills-carousel-wrapper');
+            const viewport = document.getElementById('skills-viewport');
             const track = document.getElementById('skills-track');
             const prevBtn = document.getElementById('skills-prev');
             const nextBtn = document.getElementById('skills-next');
@@ -265,21 +266,30 @@
             let targetPosition = 0; // Posición destino (para suavizar las flechas)
             const speed = 0.6;      // Velocidad del movimiento automático
             const step = 300;       // Píxeles que avanza cada clic en flecha
-            let isHovered = false;  // Estado del ratón sobre el carrusel
+            let isHovered = false;  // Estado del ratón o toque sobre el carrusel
+
+            function isMobile() {
+                return window.innerWidth <= 768;
+            }
 
             function getHalfWidth() {
                 return track.scrollWidth / 2;
             }
 
             function animate() {
+                if (isMobile()) {
+                    // En móvil dejamos que el scroll táctil nativo haga el trabajo sin transform
+                    track.style.transform = 'none';
+                    requestAnimationFrame(animate);
+                    return;
+                }
+
                 const half = getHalfWidth();
 
-                // Avanza automáticamente solo cuando el ratón NO está encima
                 if (!isHovered) {
                     targetPosition += speed;
                 }
 
-                // Interpolación suave hacia el destino (hace animadas las flechas)
                 const diff = targetPosition - position;
                 if (Math.abs(diff) > 0.05) {
                     position += diff * 0.12;
@@ -287,7 +297,6 @@
                     position = targetPosition;
                 }
 
-                // Bucle infinito sin saltos bruscos
                 if (position >= half && targetPosition >= half) {
                     position -= half;
                     targetPosition -= half;
@@ -300,7 +309,6 @@
                 requestAnimationFrame(animate);
             }
 
-            // Desplazamiento animado con flechas
             prevBtn.addEventListener('click', () => {
                 targetPosition -= step;
             });
@@ -309,15 +317,22 @@
                 targetPosition += step;
             });
 
-            // Pausa el movimiento automático mientras el ratón esté sobre cualquier parte del carrusel
             wrapper.addEventListener('mouseenter', () => {
                 isHovered = true;
-                targetPosition = position; // Frena justo donde quedó al entrar
+                targetPosition = position;
             });
 
             wrapper.addEventListener('mouseleave', () => {
                 isHovered = false;
             });
+
+            viewport.addEventListener('touchstart', () => {
+                isHovered = true;
+            }, { passive: true });
+
+            viewport.addEventListener('touchend', () => {
+                isHovered = false;
+            }, { passive: true });
 
             animate();
         })();
