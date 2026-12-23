@@ -371,28 +371,40 @@ body {
     line-height: 1.5;
 }
 
-.carousel-btn {
-    flex-shrink: 0;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: transparent;
-    border: none;
-    color: var(--text-primary);
-    font-size: 1.4rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: var(--transition);
-    backdrop-filter: none;
-    box-shadow: none;
-    z-index: 2;
-}
+@media (min-width: 769px) {
+    .skills-carousel-viewport {
+        overflow: hidden;
+        width: 100%;
+        padding: 0.75rem 0;
+        -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+        mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    }
 
-.carousel-btn:hover {
-    color: var(--primary);
-    transform: scale(1.2);
+    .carousel-btn {
+        display: flex;
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: rgba(18, 26, 43, 0.85);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        color: #f1f5f9;
+        font-size: 1.1rem;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        box-shadow: 0 0 16px rgba(56, 189, 248, 0.18), 0 6px 16px rgba(0, 0, 0, 0.5);
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        z-index: 2;
+    }
+
+    .carousel-btn:hover {
+        border-color: #38bdf8;
+        color: #38bdf8;
+        box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
+    }
 }
 
 /* --- PROJECTS GRID --- */
@@ -588,16 +600,6 @@ footer {
     /* --- Carrusel táctil en teléfono (sin flechas) --- */
     .carousel-btn {
         display: none;
-    }
-
-    .skills-carousel-viewport {
-        overflow-x: auto;
-        overflow-y: hidden;
-        -webkit-overflow-scrolling: touch;
-        scroll-snap-type: x mandatory;
-        scrollbar-width: none;
-        -webkit-mask-image: none;
-        mask-image: none;
     }
 
     .skills-carousel-viewport::-webkit-scrollbar {
