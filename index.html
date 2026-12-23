@@ -29,40 +29,48 @@
 
     <main class="container">
 
-        <!-- Hero Section con Foto -->
-        <section class="hero" style="display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap-reverse;">
-            <div class="hero-text" style="flex: 1; min-width: 300px;">
-                <div class="badge">
-                    <span class="pulse-dot"></span> Disponible para nuevos proyectos
-                </div>
-                <h1 class="hero-title">
-                    Desarrollador de Software <br>
-                    <span class="gradient-text">&amp; Estudiante de Computación</span>
-                </h1>
-                <p class="hero-description">
-                    Especializado en el desarrollo backend con <strong>Python y Flask</strong>, maquetación web con <strong>HTML5 y CSS3</strong>, bases de datos <strong>MySQL</strong> e integración de <strong>agentes inteligentes mediante la API de Gemini</strong>.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#proyectos" class="btn btn-primary">Ver Proyectos <span class="arrow">→</span></a>
-                    <a href="https://github.com/Juardo2000" target="_blank" rel="noopener" class="btn btn-secondary">
-                        <svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                        </svg>
-                        GitHub
-                    </a>
-                    <a href="https://www.linkedin.com/in/juan-rivas-4b2a28361/" target="_blank" rel="noopener" class="btn btn-secondary">
-                        <svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                        </svg>
-                        LinkedIn
-                    </a>
-                </div>
+        <!-- Hero Section con Banner y Foto solapada -->
+        <section class="hero hero-profile">
+            <!-- Contenedor del Banner -->
+            <div class="hero-banner">
+                <img src="banner.jpeg" alt="Banner Juan Rivas" class="banner-img" onerror="this.style.display='none'">
             </div>
 
-            <!-- Contenedor para la Foto de Perfil -->
-            <div class="hero-photo-container" style="flex: 0 0 260px; text-align: center;">
-                <div style="width: 240px; height: 240px; border-radius: 50%; padding: 5px; background: linear-gradient(135deg, #6366f1, #a855f7); margin: 0 auto;">
-                    <img src="foto.png" alt="Juan Rivas" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background-color: #1e293b;" onerror="this.onerror=null; this.src='https://via.placeholder.com/240?text=Tu+Foto+Aquí';">
+            <!-- Foto de Perfil solapada sobre el banner -->
+            <div class="hero-profile-body">
+                <div class="hero-avatar-wrapper">
+                    <div class="hero-avatar-ring">
+                        <img src="foto.png" alt="Juan Rivas" class="hero-avatar" onerror="this.onerror=null; this.src='https://via.placeholder.com/180?text=Foto';">
+                    </div>
+                </div>
+
+                <!-- Texto y botones debajo -->
+                <div class="hero-text">
+                    <div class="badge">
+                        <span class="pulse-dot"></span> Disponible para nuevos proyectos
+                    </div>
+                    <h1 class="hero-title">
+                        Desarrollador de Software <br>
+                        <span class="gradient-text">&amp; Estudiante de Computación</span>
+                    </h1>
+                    <p class="hero-description">
+                        Especializado en el desarrollo backend con <strong>Python y Flask</strong>, maquetación web con <strong>HTML5 y CSS3</strong>, bases de datos <strong>MySQL</strong> e integración de <strong>agentes inteligentes mediante la API de Gemini</strong>.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#proyectos" class="btn btn-primary">Ver Proyectos <span class="arrow">→</span></a>
+                        <a href="https://github.com/Juardo2000" target="_blank" rel="noopener" class="btn btn-secondary">
+                            <svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                            </svg>
+                            GitHub
+                        </a>
+                        <a href="https://www.linkedin.com/in/juan-rivas-4b2a28361/" target="_blank" rel="noopener" class="btn btn-secondary">
+                            <svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                            </svg>
+                            LinkedIn
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -74,27 +82,47 @@
                 <p class="section-subtitle">Tecnologías y herramientas con las que trabajo</p>
             </div>
 
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-icon">🐍</div>
-                    <h3>Backend</h3>
-                    <p>Python, Flask, manejo de rutas, solicitudes HTTP y lógica de servidor</p>
+            <div class="skills-carousel-wrapper">
+                <!-- Flecha Izquierda -->
+                <button class="carousel-btn prev" id="skills-prev" aria-label="Anterior">&#10094;</button>
+
+                <!-- Ventana del carrusel -->
+                <div class="skills-carousel-viewport" id="skills-viewport">
+                    <div class="skills-track" id="skills-track">
+
+                        <!-- === AGREGA NUEVAS HABILIDADES AQUÍ (solo copia y pega un bloque) === -->
+
+                        <div class="skill-card">
+                            <div class="skill-icon">🐍</div>
+                            <h3>Backend</h3>
+                            <p>Python, Flask, manejo de rutas, solicitudes HTTP y lógica de servidor</p>
+                        </div>
+
+                        <div class="skill-card">
+                            <div class="skill-icon">🎨</div>
+                            <h3>Frontend</h3>
+                            <p>HTML5, CSS3, diseño responsivo y maquetación web estructurada</p>
+                        </div>
+
+                        <div class="skill-card">
+                            <div class="skill-icon">🗄️</div>
+                            <h3>Bases de Datos</h3>
+                            <p>MySQL, diseño de modelos relacionales, consultas SQL e integración con backend</p>
+                        </div>
+
+                        <div class="skill-card">
+                            <div class="skill-icon">🤖</div>
+                            <h3>AI Systems &amp; Tools</h3>
+                            <p>Agentes inteligentes vía APIs de Gemini (Google GenAI SDK), Git, GitHub y Cloudflared</p>
+                        </div>
+
+                        <!-- === FIN DE TUS HABILIDADES === -->
+
+                    </div>
                 </div>
-                <div class="skill-card">
-                    <div class="skill-icon">🎨</div>
-                    <h3>Frontend</h3>
-                    <p>HTML5, CSS3, diseño responsivo y maquetación web estructurada</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">🗄️</div>
-                    <h3>Bases de Datos</h3>
-                    <p>MySQL, diseño de modelos relacionales, consultas SQL e integración con backend</p>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">🤖</div>
-                    <h3>AI Systems & Tools</h3>
-                    <p>Agentes inteligentes vía APIs de Gemini (Google GenAI SDK), Git, GitHub y Cloudflared</p>
-                </div>
+
+                <!-- Flecha Derecha -->
+                <button class="carousel-btn next" id="skills-next" aria-label="Siguiente">&#10095;</button>
             </div>
         </section>
 
@@ -183,7 +211,6 @@
                 <h2>¿Tienes un proyecto en mente o quieres conectar?</h2>
                 <p>Estoy disponible para colaborar en proyectos backend, desarrollos full-stack con Flask o integración de agentes de IA.</p>
                 
-
                 <div class="hero-buttons" style="justify-content: center; margin-top: 1.5rem; gap: 1rem; flex-wrap: wrap;">
                     <a href="https://mail.google.com/mail/?view=cm&fs=1&to=rivas.alvarez.juan@gmail.com" target="_blank" rel="noopener" class="btn btn-primary">
                         Enviar Correo en Gmail
@@ -218,6 +245,82 @@
                 }, 2000);
             });
         }
+
+        // --- Carrusel Infinito Dinámico de Tech Stack ---
+        (function () {
+            const wrapper = document.querySelector('.skills-carousel-wrapper');
+            const track = document.getElementById('skills-track');
+            const prevBtn = document.getElementById('skills-prev');
+            const nextBtn = document.getElementById('skills-next');
+
+            // Duplica automáticamente tus tarjetas para lograr un bucle infinito sin cortes
+            const originalCards = Array.from(track.children);
+            originalCards.forEach(card => {
+                const clone = card.cloneNode(true);
+                clone.setAttribute('aria-hidden', 'true');
+                track.appendChild(clone);
+            });
+
+            let position = 0;       // Posición actual en pantalla
+            let targetPosition = 0; // Posición destino (para suavizar las flechas)
+            const speed = 0.6;      // Velocidad del movimiento automático
+            const step = 300;       // Píxeles que avanza cada clic en flecha
+            let isHovered = false;  // Estado del ratón sobre el carrusel
+
+            function getHalfWidth() {
+                return track.scrollWidth / 2;
+            }
+
+            function animate() {
+                const half = getHalfWidth();
+
+                // Avanza automáticamente solo cuando el ratón NO está encima
+                if (!isHovered) {
+                    targetPosition += speed;
+                }
+
+                // Interpolación suave hacia el destino (hace animadas las flechas)
+                const diff = targetPosition - position;
+                if (Math.abs(diff) > 0.05) {
+                    position += diff * 0.12;
+                } else {
+                    position = targetPosition;
+                }
+
+                // Bucle infinito sin saltos bruscos
+                if (position >= half && targetPosition >= half) {
+                    position -= half;
+                    targetPosition -= half;
+                } else if (position < 0 && targetPosition < 0) {
+                    position += half;
+                    targetPosition += half;
+                }
+
+                track.style.transform = `translateX(${-position}px)`;
+                requestAnimationFrame(animate);
+            }
+
+            // Desplazamiento animado con flechas
+            prevBtn.addEventListener('click', () => {
+                targetPosition -= step;
+            });
+
+            nextBtn.addEventListener('click', () => {
+                targetPosition += step;
+            });
+
+            // Pausa el movimiento automático mientras el ratón esté sobre cualquier parte del carrusel
+            wrapper.addEventListener('mouseenter', () => {
+                isHovered = true;
+                targetPosition = position; // Frena justo donde quedó al entrar
+            });
+
+            wrapper.addEventListener('mouseleave', () => {
+                isHovered = false;
+            });
+
+            animate();
+        })();
     </script>
 
 </body>
