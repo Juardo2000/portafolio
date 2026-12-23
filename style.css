@@ -328,8 +328,6 @@ body {
     overflow: hidden;
     width: 100%;
     padding: 0.5rem 0;
-    -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
 }
 
 .skills-track {
@@ -375,27 +373,26 @@ body {
 
 .carousel-btn {
     flex-shrink: 0;
-    width: 42px;
-    height: 42px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
+    background: transparent;
+    border: none;
     color: var(--text-primary);
-    font-size: 1.1rem;
+    font-size: 1.4rem;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     transition: var(--transition);
-    backdrop-filter: blur(8px);
+    backdrop-filter: none;
+    box-shadow: none;
     z-index: 2;
 }
 
 .carousel-btn:hover {
-    border-color: var(--primary);
     color: var(--primary);
-    background: var(--bg-card-hover);
-    box-shadow: 0 0 15px var(--primary-glow);
+    transform: scale(1.2);
 }
 
 /* --- PROJECTS GRID --- */
